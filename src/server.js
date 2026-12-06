@@ -85,9 +85,7 @@ app.use((req, res) => {
   res.status(404).render("error", { message: "Page not found." });
 });
 
-// eslint-disable-next-line no-unused-vars
 app.use((err, req, res, next) => {
-  // eslint-disable-next-line no-console
   console.error(err);
   res.status(500).render("error", {
     message: config.isProd ? "Something went wrong." : err.message || String(err),
@@ -99,7 +97,6 @@ if (require.main === module) {
   db.all("SELECT COUNT(*) AS n FROM users");
   const server = app.listen(config.port, () => {
     const addr = `http://localhost:${config.port}`;
-    // eslint-disable-next-line no-console
     console.log(`OpenExpense running at ${addr}`);
     if (!ocr.isEnabled()) {
       console.log("  [OCR disabled] Set GEMINI_API_KEY to enable receipt scanning.");

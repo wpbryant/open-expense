@@ -96,7 +96,7 @@ function reportExpenses(reportId, userId) {
 
 function dashboardStats(userId) {
   const totals = db.get(
-    `SELECT COUNT(*) AS count, COALESCE(SUM(amount), 0) AS total FROM expenses WHERE user_id = ?`,
+    "SELECT COUNT(*) AS count, COALESCE(SUM(amount), 0) AS total FROM expenses WHERE user_id = ?",
     userId
   );
   const unreported = db.get(

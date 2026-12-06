@@ -14,6 +14,8 @@
   "scripts": {
     "start": "node src/server.js",
     "dev": "node src/server.js",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
     "ocr": "node bin/ocr-receipt.js",
     "pdf": "node bin/make-report-pdf.js",
     "create-user": "node bin/create-user.js",
@@ -47,5 +49,9 @@
     "bcrypt@6.0.0": true,
     "better-sqlite3@12.11.1": true,
     "sharp@0.35.5": true
+  },
+  "devDependencies": {
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0"
   }
 }

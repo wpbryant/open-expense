@@ -87,7 +87,7 @@ router.post("/:id", (req, res) => {
   }
   const status = STATUSES.includes(req.body.status) ? req.body.status : report.status;
   db.run(
-    `UPDATE reports SET name=?, description=?, purpose=?, project_name=?, product_in_focus=?, status=?, updated_at=datetime('now') WHERE id=? AND user_id=?`,
+    "UPDATE reports SET name=?, description=?, purpose=?, project_name=?, product_in_focus=?, status=?, updated_at=datetime('now') WHERE id=? AND user_id=?",
     name, String(req.body.description || "").trim(), String(req.body.purpose || "").trim(),
     String(req.body.project_name || "").trim(), String(req.body.product_in_focus || "").trim(), status, report.id, userId
   );
